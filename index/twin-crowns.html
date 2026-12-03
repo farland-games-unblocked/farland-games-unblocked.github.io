@@ -23,16 +23,27 @@
 </head>
 <body>
 
-    <iframe 
-        id="jogo-twin" 
-        referrerpolicy="no-referrer" 
-        allowfullscreen 
-        allow="autoplay; fullscreen; gamepad; focus-without-user-activation *">
-    </iframe>
+    <iframe id="jogo-twin" allowfullscreen allow="autoplay; fullscreen; gamepad; focus-without-user-activation *"></iframe>
 
     <script>
-        document.getElementById("jogo-twin").src = "https://" + "html-classic.itch.zone/html/21002930/Twin-Crowns/index.html?v=1796157291";
+        const baseDir = "https://" + "html-classic.itch.zone/html/21002930/Twin-Crowns/";
+        const gameUrl = baseDir + "index.html?v=1796157291";
+        const proxyUrl = "https://" + "corsproxy.io/?" + encodeURIComponent(gameUrl);
+
+        fetch(proxyUrl)
+            .then(res => res.text())
+            .then(html => {
+                // Adiciona a tag <base> para imagens/scripts do jogo carregarem do itch.zone
+                // e remove verificações simples de domínio
+                const cleanHtml = html.replace("<head>", `<head><base href="${baseDir}">`);
+                const iframe = document.getElementById("jogo-twin");
+                iframe.srcdoc = cleanHtml;
+            })
+            .catch(err => {
+                console.error("Erro ao carregar via proxy:", err);
+            });
     </script>
 
 </body>
 </html>
+
