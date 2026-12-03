@@ -31,9 +31,6 @@
             color: #aaa;
             text-decoration: none;
         }
-        footer a:hover {
-            text-decoration: underline;
-        }
     </style>
 </head>
 <body>
@@ -44,10 +41,11 @@
         Jogo original criado por <a href="https://noio.nl" target="_blank" rel="noopener">noio</a> (2013). Emulado via Ruffle.
     </footer>
 
-    <script src="https://unpkg.com"></script>
     <script>
         window.RufflePlayer = window.RufflePlayer || {};
-        window.addEventListener("load", () => {
+        const script = document.createElement("script");
+        script.src = "https://unpkg.com" + "@ruffle-rs/ruffle";
+        script.onload = () => {
             const ruffle = window.RufflePlayer.newest();
             const player = ruffle.createPlayer();
             const container = document.getElementById("game-container");
@@ -57,7 +55,8 @@
             container.appendChild(player);
             
             player.load("kingdom.swf");
-        });
+        };
+        document.body.appendChild(script);
     </script>
 
 </body>
