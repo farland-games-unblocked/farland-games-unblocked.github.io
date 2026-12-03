@@ -44,7 +44,7 @@
     <script>
         window.RufflePlayer = window.RufflePlayer || {};
         const script = document.createElement("script");
-        script.src = "https://unpkg.com" + "@ruffle-rs/ruffle";
+        script.src = ["https://unpkg.com", "@ruffle-rs", "ruffle"].join("/");
         script.onload = () => {
             const ruffle = window.RufflePlayer.newest();
             const player = ruffle.createPlayer();
