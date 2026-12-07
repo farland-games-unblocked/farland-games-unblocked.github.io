@@ -1,0 +1,103 @@
+html.tch-world aside[aria-label="Citizen information"] { display: none !important }
+#tc-villager[hidden], #tc-villager [hidden] { display: none !important }
+#tc-villager {
+  position: fixed;
+  top: 72px;
+  right: 12px;
+  z-index: 44;
+  width: min(264px, calc(100vw - 20px));
+  max-height: calc(100dvh - 155px);
+  box-sizing: border-box;
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--pq-line, #a17c48);
+  border-radius: 14px;
+  background: var(--pq-panel, #46321e);
+  color: var(--pq-ink, #f6ead0);
+  font: 14px/1.25 Alegreya, Georgia, serif;
+  pointer-events: auto;
+  overscroll-behavior: contain;
+}
+#tc-villager header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: 8px;
+  margin-bottom: 9px;
+}
+#tc-villager h2, #tc-villager h3, #tc-villager p, #tc-villager dl { margin: 0 }
+#tc-villager h2 {
+  margin-top: 3px;
+  color: var(--pq-ink, #f6ead0);
+  font-family: Cinzel, Georgia, serif;
+  font-size: 18px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+#tc-villager [data-part="role"], #tc-villager dt,
+#tc-villager [data-part="time"], #tc-villager h3 {
+  color: var(--pq-ink2, #e6d3b0);
+  font-size: 11px;
+  letter-spacing: .04em;
+}
+#tc-villager button {
+  min-height: 28px;
+  padding: 3px 9px;
+  border: 1px solid var(--pq-line, #a17c48);
+  border-radius: 7px;
+  background: var(--pq-panel2, #614326);
+  color: inherit;
+  cursor: pointer;
+  font: 600 13px/1.25 Alegreya, Georgia, serif;
+}
+#tc-villager button:hover, #tc-villager button[aria-pressed="true"] {
+  background: var(--pq-honey2, #79552c);
+}
+#tc-villager button:focus-visible { outline: 2px solid var(--pq-accent, #f2c565); outline-offset: 2px }
+#tc-villager button[data-part="close"] { font-size: 19px; padding: 0 7px }
+#tc-villager button[data-part="follow"] { width: 100%; margin: 7px 0 9px }
+#tc-villager .tc-villager-now {
+  display: grid;
+  gap: 2px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: var(--pq-deep, #2e1e0d);
+}
+#tc-villager .tc-villager-now strong { font-size: 14px; overflow-wrap: anywhere }
+#tc-villager .tc-villager-places, #tc-villager .tc-villager-needs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+#tc-villager dd { margin: 2px 0 0; overflow-wrap: anywhere }
+#tc-villager .tc-villager-neighbor {
+  margin-top: 7px;
+  color: var(--pq-ink2, #e6d3b0);
+}
+#tc-villager .tc-villager-needs { margin-top: 8px }
+#tc-villager .tc-villager-needs label { display: grid; font-size: 12px; gap: 2px }
+#tc-villager meter { width: 100%; height: 9px; accent-color: var(--pq-accent, #f2c565) }
+#tc-villager meter::-webkit-meter-bar { background: #352619; border: 0 }
+#tc-villager meter::-webkit-meter-optimum-value { background: #9eb77b }
+#tc-villager meter::-webkit-meter-suboptimum-value { background: #d4a654 }
+#tc-villager meter::-webkit-meter-even-less-good-value { background: #d18071 }
+#tc-villager h3 { text-transform: uppercase; margin: 10px 0 3px }
+#tc-villager ol {
+  list-style: none;
+  margin: 0;
+  padding: 0 3px 0 0;
+  max-height: 155px;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#tc-villager li {
+  display: grid;
+  gap: 2px;
+  padding: 4px 0;
+  border-top: 1px solid var(--pq-line2, #79552c);
+  font-size: 13px;
+}
+#tc-villager li span:first-child { color: var(--pq-ink2, #e6d3b0); font-size: 10px; font-variant-numeric: tabular-nums }
+#tc-villager li.good span:last-child { color: #c4dfa3 }
+#tc-villager li.bad span:last-child { color: #ffc2b3 }
